@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile — SecureTask</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-brand-icon">🔒</div>
+            <div>
+                <div class="sidebar-brand-name">SecureTask</div>
+                <div class="sidebar-brand-sub">Task Management</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-section-label">Main</div>
+            <a th:href="@{/tasks}"   class="sidebar-nav-item">✅ <span>Tasks</span></a>
+            <a th:href="@{/profile}" class="sidebar-nav-item active">👤 <span>My Profile</span></a>
+            <div sec:authorize="hasRole('ADMIN')">
+                <div class="sidebar-section-label">Admin</div>
+                <a th:href="@{/admin}"           class="sidebar-nav-item">📊 <span>Dashboard</span></a>
+                <a th:href="@{/admin/audit-log}" class="sidebar-nav-item">📋 <span>Audit Logs</span></a>
+                <a th:href="@{/admin/tasks}"     class="sidebar-nav-item">🗂 <span>All Tasks</span></a>
+            </div>
+        </nav>
+        <div class="sidebar-user">
+            <div class="sidebar-user-card">
+                <div class="sidebar-avatar">
+                    <span th:text="${#strings.substring(#authentication.name,0,1).toUpperCase()}">U</span>
+                </div>
+                <div>
+                    <div class="sidebar-user-name" sec:authentication="name">user</div>
+                    <div class="sidebar-user-role" sec:authorize="hasRole('ADMIN')">Administrator</div>
+                    <div class="sidebar-user-role" sec:authorize="!hasRole('ADMIN')">User</div>
+                </div>
+            </div>
+            <form method="post" th:action="@{/logout}">
+                <button type="submit" class="sidebar-logout-btn">🚪 Sign out</button>
+            </form>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="topbar">
+            <div class="topbar-breadcrumb">
+                <span class="topbar-breadcrumb-icon">🔒</span>
+                <span class="topbar-breadcrumb-sep">›</span>
+                <span>My Profile</span>
+            </div>
+            <span class="role-badge admin" sec:authorize="hasRole('ADMIN')">Admin</span>
+            <span class="role-badge user"  sec:authorize="!hasRole('ADMIN')">User</span>
+        </header>
+
+        <main class="page-content">
+            <div class="page-header">
+                <div class="page-title-block">
+                    <h1>My Profile</h1>
+                    <p class="page-subtitle">Your account information</p>
+                </div>
+            </div>
+
+            <div class="table-card" style="padding:1.5rem;max-width:500px;">
+                <table>
+                    <tr>
+                        <th style="padding:0.75rem;text-align:left;">Username</th>
+                        <td style="padding:0.75rem;" th:text="${user.username}"></td>
+                    </tr>
+                    <tr>
+                        <th style="padding:0.75rem;text-align:left;">Email</th>
+                        <td style="padding:0.75rem;" th:text="${user.email}"></td>
+                    </tr>
+                    <tr>
+                        <th style="padding:0.75rem;text-align:left;">Role</th>
+                        <td style="padding:0.75rem;" th:text="${user.role}"></td>
+                    </tr>
+                    <tr>
+                        <th style="padding:0.75rem;text-align:left;">Member Since</th>
+                        <td style="padding:0.75rem;" th:text="${user.createdAt}"></td>
+                    </tr>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

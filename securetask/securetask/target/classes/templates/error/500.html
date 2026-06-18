@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>500 Error — SecureTask</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="error-page">
+  <div class="error-card">
+    <div class="error-code" style="color:#dc2626;">500</div>
+    <h1 class="error-title">Something Went Wrong</h1>
+    <p class="error-desc">
+      An internal error occurred. No sensitive details are shown here.<br>
+      Please try again or contact the administrator.
+    </p>
+    <div style="display:flex;gap:0.75rem;justify-content:center;">
+      <a th:href="@{/tasks}" class="btn btn-primary">← Go to Tasks</a>
+    </div>
+    <p style="font-size:0.75rem;color:#94a3b8;margin-top:1.5rem;">
+      ⚠ Error details are logged server-side only — never exposed to users
+    </p>
+  </div>
+</div>
+
+</body>
+</html>

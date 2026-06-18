@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${taskId != null} ? 'Edit Task' : 'New Task'" >Task — SecureTask</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon">🔒</div>
+      <div>
+        <div class="sidebar-brand-name">SecureTask</div>
+        <div class="sidebar-brand-sub">Task Management</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a th:href="@{/tasks}"   class="sidebar-nav-item active">✅ <span>Tasks</span></a>
+      <a th:href="@{/profile}" class="sidebar-nav-item">👤 <span>My Profile</span></a>
+      <div sec:authorize="hasRole('ADMIN')">
+        <div class="sidebar-section-label">Admin</div>
+        <a th:href="@{/admin}"           class="sidebar-nav-item">📊 <span>Dashboard</span></a>
+        <a th:href="@{/admin/audit-log}" class="sidebar-nav-item">📋 <span>Audit Logs</span></a>
+        <a th:href="@{/admin/tasks}"     class="sidebar-nav-item">🗂 <span>All Tasks</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-user">
+      <div class="sidebar-user-card">
+        <div class="sidebar-avatar">
+          <span sec:authentication="name"
+                th:text="${#strings.substring(#authentication.name,0,1).toUpperCase()}">U</span>
+        </div>
+        <div>
+          <div class="sidebar-user-name" sec:authentication="name">user</div>
+          <div class="sidebar-user-role" sec:authorize="hasRole('ADMIN')">Administrator</div>
+          <div class="sidebar-user-role" sec:authorize="!hasRole('ADMIN')">User</div>
+        </div>
+      </div>
+      <form method="post" th:action="@{/logout}">
+        <button type="submit" class="sidebar-logout-btn">🚪 Sign out</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-breadcrumb">
+        <span class="topbar-breadcrumb-icon">🔒</span>
+        <span class="topbar-breadcrumb-sep">›</span>
+        <a th:href="@{/tasks}" style="color:#4f46e5;text-decoration:none;">Tasks</a>
+        <span class="topbar-breadcrumb-sep">›</span>
+        <span th:text="${taskId != null} ? 'Edit Task' : 'New Task'">Task</span>
+      </div>
+      <span class="role-badge admin" sec:authorize="hasRole('ADMIN')">Admin</span>
+      <span class="role-badge user"  sec:authorize="!hasRole('ADMIN')">User</span>
+    </header>
+
+    <main class="page-content">
+
+      <div class="page-header">
+        <div class="page-title-block">
+          <h1 th:text="${taskId != null} ? 'Edit Task' : 'Create New Task'">Task</h1>
+          <p class="page-subtitle">All fields marked * are required</p>
+        </div>
+      </div>
+
+      <div style="max-width:42rem;">
+        <div class="card">
+          <div class="card-body">
+
+            <form method="post"
+                  th:action="${taskId != null} ? @{/tasks/edit/{id}(id=${taskId})} : @{/tasks/new}"
+                  th:object="${taskDto}"
+                  enctype="multipart/form-data">
+
+              <!-- Title -->
+              <div class="form-group">
+                <label class="form-label" for="title">Task Title *</label>
+                <input id="title" type="text" th:field="*{title}"
+                       class="form-input"
+                       th:classappend="${#fields.hasErrors('title')} ? ' error' : ''"
+                       placeholder="e.g. Prepare conference materials"
+                       maxlength="100" required>
+                <span class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+              </div>
+
+              <!-- Description -->
+              <div class="form-group">
+                <label class="form-label" for="description">Description</label>
+                <textarea id="description" th:field="*{description}"
+                          class="form-input form-textarea"
+                          th:classappend="${#fields.hasErrors('description')} ? ' error' : ''"
+                          placeholder="Add more details about this task..."
+                          maxlength="500" rows="3"></textarea>
+                <span class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+              </div>
+
+              <!-- Status + Due Date row -->
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="status">Status *</label>
+                  <select id="status" th:field="*{status}"
+                          class="form-input form-select"
+                          th:classappend="${#fields.hasErrors('status')} ? ' error' : ''">
+                    <option th:each="s : ${statuses}"
+                            th:value="${s}"
+                            th:text="${s}"></option>
+                  </select>
+                  <span class="field-error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="dueDate">Due Date</label>
+                  <input id="dueDate" type="date" th:field="*{dueDate}"
+                         class="form-input"
+                         th:classappend="${#fields.hasErrors('dueDate')} ? ' error' : ''">
+                  <span class="field-error" th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}"></span>
+                </div>
+              </div>
+
+              <!-- Attachment -->
+              <div class="form-group">
+                <label class="form-label" for="attachment">
+                  Attachment
+                  <span style="font-weight:400;color:#94a3b8;">(PDF, JPG, PNG — max 5 MB)</span>
+                </label>
+                <input id="attachment" type="file" name="attachment"
+                       accept=".pdf,.jpg,.jpeg,.png"
+                       class="form-input" style="padding:0.5rem;">
+              </div>
+
+              <!-- Buttons -->
+              <div style="display:flex;gap:0.75rem;margin-top:0.5rem;">
+                <button type="submit" class="btn btn-primary">
+                  <span th:text="${taskId != null} ? 'Save Changes' : 'Create Task'">Save</span>
+                </button>
+                <a th:href="@{/tasks}" class="btn btn-outline">Cancel</a>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- Security note -->
+        <p style="font-size:0.75rem;color:#94a3b8;margin-top:0.75rem;text-align:center;">
+          🔐 CSRF-protected · Input validated server-side · Files stored outside web root
+        </p>
+      </div>
+
+    </main>
+  </div>
+
+</div>
+</body>
+</html>

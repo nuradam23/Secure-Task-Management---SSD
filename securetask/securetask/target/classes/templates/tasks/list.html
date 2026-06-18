@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tasks — SecureTask</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon">🔒</div>
+      <div>
+        <div class="sidebar-brand-name">SecureTask</div>
+        <div class="sidebar-brand-sub">Task Management</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a th:href="@{/tasks}"   class="sidebar-nav-item active">✅ <span>Tasks</span></a>
+      <a th:href="@{/profile}" class="sidebar-nav-item">👤 <span>My Profile</span></a>
+      <div sec:authorize="hasRole('ADMIN')">
+        <div class="sidebar-section-label">Admin</div>
+        <a th:href="@{/admin}"           class="sidebar-nav-item">📊 <span>Dashboard</span></a>
+        <a th:href="@{/admin/audit-log}" class="sidebar-nav-item">📋 <span>Audit Logs</span></a>
+        <a th:href="@{/admin/tasks}"     class="sidebar-nav-item">🗂 <span>All Tasks</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-user">
+      <div class="sidebar-user-card">
+        <div class="sidebar-avatar">
+          <span sec:authentication="name"
+                th:text="${#strings.substring(#authentication.name,0,1).toUpperCase()}">U</span>
+        </div>
+        <div>
+          <div class="sidebar-user-name" sec:authentication="name">user</div>
+          <div class="sidebar-user-role" sec:authorize="hasRole('ADMIN')">Administrator</div>
+          <div class="sidebar-user-role" sec:authorize="!hasRole('ADMIN')">User</div>
+        </div>
+      </div>
+      <form method="post" th:action="@{/logout}">
+        <button type="submit" class="sidebar-logout-btn">🚪 Sign out</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-breadcrumb">
+        <span class="topbar-breadcrumb-icon">🔒</span>
+        <span class="topbar-breadcrumb-sep">›</span>
+        <span>Tasks</span>
+      </div>
+      <span class="role-badge admin" sec:authorize="hasRole('ADMIN')">Admin</span>
+      <span class="role-badge user"  sec:authorize="!hasRole('ADMIN')">User</span>
+    </header>
+
+    <main class="page-content">
+
+      <!-- Page header -->
+      <div class="page-header">
+        <div class="page-title-block">
+          <h1>Tasks</h1>
+          <p class="page-subtitle"
+             th:text="${tasks.size()} + ' tasks'">0 tasks</p>
+        </div>
+        <div class="page-actions">
+          <a th:href="@{/tasks/new}" class="btn btn-primary">＋ New Task</a>
+        </div>
+      </div>
+
+      <!-- Flash messages -->
+      <div th:if="${successMsg}" class="alert alert-success" th:text="${successMsg}"></div>
+      <div th:if="${errorMsg}"   class="alert alert-error"   th:text="${errorMsg}"></div>
+
+      <!-- ── Task table ── -->
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Due Date</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="task : ${tasks}">
+
+              <!-- Title + description -->
+              <td style="max-width:20rem;">
+                <!-- th:text auto-escapes — XSS safe -->
+                <div class="td-title" th:text="${task.title}"></div>
+                <div class="td-sub"   th:text="${task.description}" th:if="${task.description}"></div>
+              </td>
+
+              <!-- Priority badge -->
+              <td>
+                <span th:switch="${task.status.name()}">
+                  <!-- We use priority from title attr for colour -->
+                </span>
+                <!-- No priority field in original model, show status with colour -->
+                <span class="badge"
+                      th:classappend="${task.status.name() == 'DONE'}       ? ' badge-done'     :
+                                       (${task.status.name() == 'IN_PROGRESS'} ? ' badge-progress'  : ' badge-todo')"
+                      th:text="${task.status.name()}"></span>
+              </td>
+
+              <!-- Status -->
+              <td>
+                <span class="badge"
+                      th:classappend="${task.status.name() == 'DONE'}       ? ' badge-done'     :
+                                       (${task.status.name() == 'IN_PROGRESS'} ? ' badge-progress'  : ' badge-todo')"
+                      th:text="${task.status}"></span>
+              </td>
+
+              <!-- Due date -->
+              <td th:text="${task.dueDate != null} ? ${#temporals.format(task.dueDate,'MMM d, yyyy')} : '—'"
+                  style="font-size:0.8125rem;color:#475569;"></td>
+
+              <!-- Actions -->
+              <td>
+                <div class="table-actions">
+                  <a th:href="@{/tasks/edit/{id}(id=${task.id})}"
+                     class="icon-btn" title="Edit task">✏️</a>
+                  <form method="post" th:action="@{/tasks/delete/{id}(id=${task.id})}">
+                    <button type="submit" class="icon-btn danger" title="Delete task"
+                            onclick="return confirm('Delete this task? This cannot be undone.')">🗑</button>
+                  </form>
+                </div>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Empty state -->
+        <div class="empty-state" th:if="${tasks.isEmpty()}">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">✅</div>
+          <p>No tasks yet. Create your first task!</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+</div>
+</body>
+</html>

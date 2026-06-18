@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(title, pageKey, content)">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' — SecureTask'">SecureTask</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <!-- SVG icons via inline data URIs — no external CDN needed -->
+  <style>
+    .icon { display:inline-block; width:1em; height:1em; vertical-align:middle; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon">🔒</div>
+      <div>
+        <div class="sidebar-brand-name">SecureTask</div>
+        <div class="sidebar-brand-sub">Task Management</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+
+      <a th:href="@{/tasks}"
+         th:classappend="${pageKey == 'tasks'} ? ' active' : ''"
+         class="sidebar-nav-item">
+        ✅ <span>Tasks</span>
+      </a>
+
+      <a th:href="@{/profile}"
+         th:classappend="${pageKey == 'profile'} ? ' active' : ''"
+         class="sidebar-nav-item">
+        👤 <span>My Profile</span>
+      </a>
+
+      <!-- Admin section — only for ROLE_ADMIN -->
+      <div sec:authorize="hasRole('ADMIN')">
+        <div class="sidebar-section-label">Admin</div>
+        <a th:href="@{/admin}"
+           th:classappend="${pageKey == 'admin-dashboard'} ? ' active' : ''"
+           class="sidebar-nav-item">
+          📊 <span>Dashboard</span>
+        </a>
+        <a th:href="@{/admin/audit-log}"
+           th:classappend="${pageKey == 'audit-log'} ? ' active' : ''"
+           class="sidebar-nav-item">
+          📋 <span>Audit Logs</span>
+        </a>
+        <a th:href="@{/admin/tasks}"
+           th:classappend="${pageKey == 'admin-tasks'} ? ' active' : ''"
+           class="sidebar-nav-item">
+          🗂 <span>All Tasks</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- User info + logout -->
+    <div class="sidebar-user">
+      <div class="sidebar-user-card">
+        <div class="sidebar-avatar">
+          <!-- Show initials — just first char of username -->
+          <span sec:authentication="name" style="text-transform:uppercase"
+                th:text="${#strings.substring(#authentication.name, 0, 1)}">U</span>
+        </div>
+        <div>
+          <div class="sidebar-user-name" sec:authentication="name">user</div>
+          <div class="sidebar-user-role" sec:authorize="hasRole('ADMIN')">Administrator</div>
+          <div class="sidebar-user-role" sec:authorize="!hasRole('ADMIN')">User</div>
+        </div>
+      </div>
+      <form method="post" th:action="@{/logout}">
+        <button type="submit" class="sidebar-logout-btn">🚪 Sign out</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ── Main wrapper ── -->
+  <div class="main-wrapper">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-breadcrumb">
+        <span class="topbar-breadcrumb-icon">🔒</span>
+        <span class="topbar-breadcrumb-sep">›</span>
+        <span th:text="${title}">Page</span>
+      </div>
+
+      <!-- Role badge -->
+      <span class="role-badge admin" sec:authorize="hasRole('ADMIN')">Admin</span>
+      <span class="role-badge user"  sec:authorize="!hasRole('ADMIN')">User</span>
+    </header>
+
+    <!-- Page content slot -->
+    <main class="page-content">
+      <div th:replace="${content}"><!-- page content goes here --></div>
+    </main>
+  </div>
+
+</div>
+</body>
+</html>

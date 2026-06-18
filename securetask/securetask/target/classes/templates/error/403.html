@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>403 Forbidden — SecureTask</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="error-page">
+  <div class="error-card">
+    <div class="error-code">403</div>
+    <h1 class="error-title">Access Denied</h1>
+    <p class="error-desc">
+      You don't have permission to access this page.<br>
+      This incident has been logged.
+    </p>
+    <div style="display:flex;gap:0.75rem;justify-content:center;">
+      <a th:href="@{/tasks}" class="btn btn-primary">← Go to Tasks</a>
+    </div>
+    <p style="font-size:0.75rem;color:#94a3b8;margin-top:1.5rem;">
+      🔐 Access control enforced by Spring Security RBAC
+    </p>
+  </div>
+</div>
+
+</body>
+</html>

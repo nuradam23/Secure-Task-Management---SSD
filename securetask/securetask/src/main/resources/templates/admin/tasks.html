@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Tasks — SecureTask Admin</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon">🔒</div>
+      <div>
+        <div class="sidebar-brand-name">SecureTask</div>
+        <div class="sidebar-brand-sub">Task Management</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a th:href="@{/tasks}"   class="sidebar-nav-item">✅ <span>Tasks</span></a>
+      <a th:href="@{/profile}" class="sidebar-nav-item">👤 <span>My Profile</span></a>
+      <div class="sidebar-section-label">Admin</div>
+      <a th:href="@{/admin}"           class="sidebar-nav-item">📊 <span>Dashboard</span></a>
+      <a th:href="@{/admin/audit-log}" class="sidebar-nav-item">📋 <span>Audit Logs</span></a>
+      <a th:href="@{/admin/tasks}"     class="sidebar-nav-item active">🗂 <span>All Tasks</span></a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="sidebar-user-card">
+        <div class="sidebar-avatar">
+          <span sec:authentication="name"
+                th:text="${#strings.substring(#authentication.name,0,1).toUpperCase()}">A</span>
+        </div>
+        <div>
+          <div class="sidebar-user-name" sec:authentication="name">admin</div>
+          <div class="sidebar-user-role">Administrator</div>
+        </div>
+      </div>
+      <form method="post" th:action="@{/logout}">
+        <button type="submit" class="sidebar-logout-btn">🚪 Sign out</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-breadcrumb">
+        <span class="topbar-breadcrumb-icon">🔒</span>
+        <span class="topbar-breadcrumb-sep">›</span>
+        <span>All Tasks</span>
+      </div>
+      <span class="role-badge admin">Admin</span>
+    </header>
+
+    <main class="page-content">
+
+      <div class="page-header">
+        <div class="page-title-block">
+          <h1>All Tasks</h1>
+          <p class="page-subtitle"
+             th:text="${tasks.size()} + ' tasks across all users'">0 tasks</p>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Status</th>
+              <th>Owner</th>
+              <th>Due Date</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="task : ${tasks}">
+              <td style="max-width:18rem;">
+                <div class="td-title"     th:text="${task.title}"></div>
+                <div class="td-sub" th:if="${task.description}" th:text="${task.description}"></div>
+              </td>
+              <td>
+                <span class="badge"
+                      th:classappend="${task.status.name() == 'DONE'}        ? ' badge-done'    :
+                                       (${task.status.name() == 'IN_PROGRESS'} ? ' badge-progress' : ' badge-todo')"
+                      th:text="${task.status}"></span>
+              </td>
+              <td style="font-size:0.875rem;" th:text="${task.owner.username}"></td>
+              <td style="font-size:0.8125rem;color:#475569;"
+                  th:text="${task.dueDate != null} ? ${#temporals.format(task.dueDate,'MMM d, yyyy')} : '—'"></td>
+              <td style="font-size:0.8125rem;color:#64748b;" th:text="${task.owner.createdAt}"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="empty-state" th:if="${tasks.isEmpty()}">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🗂</div>
+          <p>No tasks found.</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+</div>
+</body>
+</html>

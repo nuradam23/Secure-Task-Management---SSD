@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard — SecureTask</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon">🔒</div>
+      <div>
+        <div class="sidebar-brand-name">SecureTask</div>
+        <div class="sidebar-brand-sub">Task Management</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a th:href="@{/tasks}"   class="sidebar-nav-item">✅ <span>Tasks</span></a>
+      <a th:href="@{/profile}" class="sidebar-nav-item">👤 <span>My Profile</span></a>
+      <div class="sidebar-section-label">Admin</div>
+      <a th:href="@{/admin}"           class="sidebar-nav-item active">📊 <span>Dashboard</span></a>
+      <a th:href="@{/admin/audit-log}" class="sidebar-nav-item">📋 <span>Audit Logs</span></a>
+      <a th:href="@{/admin/tasks}"     class="sidebar-nav-item">🗂 <span>All Tasks</span></a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="sidebar-user-card">
+        <div class="sidebar-avatar">
+          <span sec:authentication="name"
+                th:text="${#strings.substring(#authentication.name,0,1).toUpperCase()}">A</span>
+        </div>
+        <div>
+          <div class="sidebar-user-name" sec:authentication="name">admin</div>
+          <div class="sidebar-user-role">Administrator</div>
+        </div>
+      </div>
+      <form method="post" th:action="@{/logout}">
+        <button type="submit" class="sidebar-logout-btn">🚪 Sign out</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-breadcrumb">
+        <span class="topbar-breadcrumb-icon">🔒</span>
+        <span class="topbar-breadcrumb-sep">›</span>
+        <span>Admin Dashboard</span>
+      </div>
+      <span class="role-badge admin">Admin</span>
+    </header>
+
+    <main class="page-content">
+
+      <!-- Welcome -->
+      <div class="page-header">
+        <div class="page-title-block">
+          <h1>Admin Dashboard</h1>
+          <p class="page-subtitle" th:text="${#temporals.format(#temporals.createNow(), 'EEEE, MMMM d, yyyy')}">Today's date</p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <span class="stat-label">Total Tasks</span>
+            <div class="stat-icon" style="background:#eef2ff;"><span style="color:#4f46e5;">✅</span></div>
+          </div>
+          <div class="stat-value" th:text="${totalTasks}">0</div>
+          <div class="stat-sub">Across all users</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <span class="stat-label">Total Users</span>
+            <div class="stat-icon" style="background:#f0fdf4;"><span style="color:#16a34a;">👥</span></div>
+          </div>
+          <div class="stat-value" th:text="${totalUsers}">0</div>
+          <div class="stat-sub">Registered accounts</div>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a th:href="@{/admin/audit-log}" class="btn btn-primary">📋 View Audit Log</a>
+        <a th:href="@{/admin/tasks}"     class="btn btn-outline">🗂 Manage All Tasks</a>
+      </div>
+
+    </main>
+  </div>
+
+</div>
+</body>
+</html>
