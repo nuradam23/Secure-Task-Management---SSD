@@ -1,11 +1,11 @@
 # Secure-Task-Management---SSD
 
-## Project Description
+## 1. Project Description
 SecureTask is a secure web-based Task Management System developed using Spring Boot 3.2 and Spring Security. The project was created as part of the Secure Software Development course to demonstrate the practical implementation of modern application security principles based on industry-recognized standards including the OWASP Top 10, OWASP Application Security Verification Standard (ASVS), Secure Software Development Framework (SSDF), and secure coding best practices.
 
 The application enables users to securely manage their personal tasks through features such as task creation, viewing, editing, deletion, file attachments, and profile management. Administrative users are provided with additional capabilities including system-wide task oversight and access to comprehensive audit logs for security monitoring and accountability.
 
-## Installation Steps
+## 2. Installation Steps
 ### Prerequisites
 Before running SecureTask, ensure the following software is installed:
 
@@ -31,7 +31,7 @@ mvn clean install
 ### Run Database Migration
 The application automatically creates the required database tables when started.
 
-## Security Features Summary
+## 3. Security Features Summary
 SecureTask implements security controls based on OWASP Top 10 and OWASP ASVS standards:
 
 | Security Control         | Implementation                                         |
@@ -51,7 +51,7 @@ SecureTask implements security controls based on OWASP Top 10 and OWASP ASVS sta
 | Security Headers         | CSP, HSTS, X-Frame-Options, X-Content-Type-Options     |
 
 
-## How to Run the Application
+## 4. How to Run the Application
 
 ### Run Using Maven
 mvn spring-boot:run
@@ -78,7 +78,7 @@ Password: User@123
 
 > Change default credentials immediately in production environments.
 
-## Dependencies
+## 5. Dependencies
 
 ### Core Framework
 * Spring Boot 3.2
@@ -131,7 +131,7 @@ Password: User@123
     <artifactId>h2</artifactId>
 </dependency>
 
-## Screenshot of Working Application
+## 6. Screenshot of Working Application
 ### Registration
 <img width="609" height="311" alt="register" src="https://github.com/user-attachments/assets/545fbdd2-d57c-4393-88f5-25eaec52609e" />
 
