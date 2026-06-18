@@ -131,5 +131,44 @@ Password: User@123
     <artifactId>h2</artifactId>
 </dependency>
 
+## Screenshot of Working Application
+### Registration
+<img width="609" height="311" alt="register" src="https://github.com/user-attachments/assets/545fbdd2-d57c-4393-88f5-25eaec52609e" />
+
+### Login
+<img width="609" height="300" alt="login" src="https://github.com/user-attachments/assets/898bc127-25a7-459d-89ea-525f5efa1ba1" />
+
+### Succesful Login
+<img width="609" height="312" alt="successful login" src="https://github.com/user-attachments/assets/cbe4a383-3e26-4764-955d-6d30863fa6f0" />
+
+### Task List Page
+<img width="609" height="316" alt="task list" src="https://github.com/user-attachments/assets/2e597cb5-5840-49da-8ecd-81616cd7bb50" />
+
+### Create Task Form
+<img width="609" height="314" alt="create new task" src="https://github.com/user-attachments/assets/74e6a9ec-351f-4d25-a9b9-9152a8dc90a4" />
+
+### Edit Task Form
+<img width="609" height="311" alt="edit task" src="https://github.com/user-attachments/assets/a83bce56-d1d8-419f-a397-32bfcdb15bd1" />
+
+### Delete Task
+<img width="609" height="237" alt="delete task" src="https://github.com/user-attachments/assets/10354ecb-49bb-4d70-ba4d-949a4810e40a" />
+
+### Create Task with valid PDF or image attachment
+<img width="609" height="165" alt="create task with pdf" src="https://github.com/user-attachments/assets/c4f54f10-3452-4057-b5b1-6c49fbc41ac5" />
+
+### User Profile Page
+<img width="609" height="316" alt="user profile" src="https://github.com/user-attachments/assets/32531e29-7a0a-458c-aba6-53db8440216e" />
+
+### Admin Dashboard
+<img width="609" height="314" alt="admin page" src="https://github.com/user-attachments/assets/9015729c-5940-4686-9fdd-48336e149912" />
+
+### Admin view all tasks across all users
+<img width="609" height="408" alt="admin view all task" src="https://github.com/user-attachments/assets/5ba62981-e026-4fc2-9c4a-5a7c8f7eb185" />
+
+### Audit Log
+<img width="609" height="310" alt="audit log" src="https://github.com/user-attachments/assets/9e125356-fb56-443f-bc37-ecd094b26658" />
+
+
+
 
 
